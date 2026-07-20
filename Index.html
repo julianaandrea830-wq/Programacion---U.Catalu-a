@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JULPAUL - Administrador y Tienda</title>
+    <!-- Vinculamos el archivo de estilos externos -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>JULPAUL<span>.</span></h1>
+        <nav>
+            <button id="btn-shop" class="active" onclick="switchView('shop')">Tienda</button>
+            <button id="btn-inventory" onclick="switchView('inventory')">Inventario y Costos</button>
+            <button id="btn-suppliers" onclick="switchView('suppliers')">Proveedores</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- SECCIÓN TIENDA (VISTA CLIENTE) -->
+        <section id="view-shop" class="view-section active">
+            <h2>Catálogo de Moda</h2>
+            <div id="catalog-container" class="catalog-grid">
+                <!-- Los productos se cargarán dinámicamente con JS -->
+            </div>
+        </section>
+
+        <!-- SECCIÓN INVENTARIO Y COSTOS -->
+        <section id="view-inventory" class="view-section">
+            <h2>Gestión de Inventario, Costos y Utilidad</h2>
+            
+            <form id="product-form" class="form-grid" onsubmit="saveProduct(event)">
+                <div class="form-group">
+                    <label for="p-name">Nombre de la Prenda</label>
+                    <input type="text" id="p-name" required placeholder="Ej: Jeans Slim Fit">
+                </div>
+                <div class="form-group">
+                    <label for="p-category">Categoría</label>
+                    <select id="p-category" required>
+                        <option value="Jeans">Jeans</option>
+                        <option value="Blusas">Blusas</option>
+                        <option value="Camisas">Camisas</option>
+                        <option value="Zapatos">Zapatos</option>
+                        <option value="Carteras">Carteras</option>
+                        <option value="Accesorios">Accesorios</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="p-gender">Segmento</label>
+                    <select id="p-gender" required>
+                        <option value="Dama">Dama</option>
+                        <option value="Caballero">Caballero</option>
+                        <option value="Unisex">Unisex</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="p-cost">Costo de Compra ($)</label>
+                    <input type="number" id="p-cost" step="0.01" required placeholder="0.00" oninput="calculateMargin()">
+                </div>
+                <div class="form-group">
+                    <label for="p-price">Precio de Venta ($)</label>
+                    <input type="number" id="p-price" step="0.01" required placeholder="0.00" oninput="calculateMargin()">
+                </div>
+                <div class="form-group">
+                    <label for="p-margin">Margen Proyectado</label>
+                    <input type="text" id="p-margin" readonly placeholder="Utilidad %" style="background: #f0f0f0;">
+                </div>
+                <div class="form-group">
+                    <label for="p-stock">Cantidad en Stock (Inventario)</label>
+                    <input type="number" id="p-stock" required placeholder="0">
+                </div>
+                <div class="form-group">
+                    <label for="p-supplier">Proveedor asignado</label>
+                    <select id="p-supplier" required>
+                        <!-- Se llena dinámicamente con JS -->
+                    </select>
+                </div>
+                <button type="submit" class="btn-submit">Registrar en Inventario</button>
+            </form>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Prenda</th>
+                            <th>Categoría</th>
+                            <th>Segmento</th>
+                            <th>Stock</th>
+                            <th>Costo Inicial</th>
+                            <th>Precio Venta</th>
+                            <th>Margen/Ganancia</th>
+                            <th>Proveedor</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inventory-table-body">
+                        <!-- Se llena dinámicamente con JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SECCIÓN PROVEEDORES -->
+        <section id="view-suppliers" class="view-section">
+            <h2>Registro de Proveedores</h2>
+            
+            <form id="supplier-form" class="form-grid" onsubmit="saveSupplier(event)">
+                <div class="form-group">
+                    <label for="s-name">Nombre de Empresa / Proveedor</label>
+                    <input type="text" id="s-name" required placeholder="Ej: Textiles de Colombia">
+                </div>
+                <div class="form-group">
+                    <label for="s-contact">Contacto / Teléfono</label>
+                    <input type="text" id="s-contact" required placeholder="+57 300 ...">
+                </div>
+                <div class="form-group">
+                    <label for="s-email">Correo Electrónico</label>
+                    <input type="email" id="s-email" required placeholder="proveedor@correo.com">
+                </div>
+                <button type="submit" class="btn-submit">Registrar Proveedor</button>
+            </form>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Proveedor</th>
+                            <th>Teléfono de Contacto</th>
+                            <th>Correo Electrónico</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="suppliers-table-body">
+                        <!-- Se llena dinámicamente con JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Vinculamos el archivo de lógica de JavaScript -->
+    <script src="App.js"></script>
+</body>
+</html>
